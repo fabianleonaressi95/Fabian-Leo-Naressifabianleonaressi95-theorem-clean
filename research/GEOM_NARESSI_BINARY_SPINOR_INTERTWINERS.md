@@ -58,6 +58,11 @@ This is the actual spinorial continuation: the Fano 8-module is realized as an 8
 
 The exact commutant calculation for the six generator blocks gives \(\dim\operatorname{End}_{2.GL(3,2)}(S^+)=\dim\operatorname{End}_{2.GL(3,2)}(S^-)=1\); hence both chiral 4D modules are irreducible over \(\mathbb Q(i,\sqrt7)\). The central \(-I\in Spin(6)\) acts by \(-I_4\) on each chiral spinor, but by conjugation acts trivially on every \(B_k^\pm\). Hence the \(V_8\) endomorphism action factors through \(GL(3,2)\), as it must.
 
+
+### Exact character identification
+
+A breadth-first enumeration of the quotient generators gives all 168 elements of \\(GL(3,2)\\); retaining both signs of each lift gives exactly 336 matrices. For every element, the certificate computes its exact order and the pair of traces on \\(S^+\\) and \\(S^-\\). The complete histogram agrees exactly with the two faithful degree-four character tables of \\(SL(2,7)\\), with the non-real trace values exchanged between the chiralities. Thus the two chiral modules are the conjugate faithful degree-four representations of the binary group, not merely irreducible modules with matching dimensions.
+
 ## 4. Status
 
 **EXACT_CERTIFICATE**
@@ -70,9 +75,12 @@ The exact commutant calculation for the six generator blocks gives \(\dim\operat
 - The generated subgroup is the full non-split double cover of the 168-element quotient, hence has order 336.
 - The construction is consistent with the obstruction in GEOM-BB-13D: it constructs the binary lift, not a homomorphic lift of \(GL(3,2)\) itself.
 
+**EXACT_CERTIFICATE — completed character audit**
+- The full binary group has order 336, and its exact chiral trace/order histogram matches the two faithful degree-four \\(SL(2,7)\\) characters.
+- The two chiral modules are the conjugate faithful degree-four representations; the audit is executed by the certificate script and asserted by the unit test.
+
 **OPEN**
-- Compare the two explicit chiral \(4\times4\) generator systems with the character-table realizations \(\rho_4,\rho_5\) of \(SL(2,7)\), including the exact central/phase convention.
-- Match the resulting \(\mathfrak{sl}_4\) subspaces to the BBGN quaternionic/Cartan transport and its \(Sp(1)\) fibres.
+- Match the resulting \\(\\mathfrak{sl}_4\\) subspaces to the BBGN quaternionic/Cartan transport and its \\(Sp(1)\\) fibres.
 - Construct the cellular CSS chain maps for Q6. The present maps are representation/Clifford intertwiners, not chain maps.
 
 Run:
