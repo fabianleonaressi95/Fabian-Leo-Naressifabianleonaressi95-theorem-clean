@@ -9,5 +9,8 @@ class IntertwinerTests(unittest.TestCase):
         self.assertEqual(r["domain_V6_rank"],2)
         self.assertEqual(r["domain_V8_rank"],4)
         self.assertTrue(r["restriction_V6_to_wedge2V6_zero"])
+        self.assertEqual(r["V8_to_wedge2V6_hom_rank"],1)
+        self.assertEqual(r["V8_to_wedge2V6_injective_rank"],8)
+        self.assertTrue(r["V8_to_wedge2V6_intertwines"])
 
 if __name__=="__main__": unittest.main()
