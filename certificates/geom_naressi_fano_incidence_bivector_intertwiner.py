@@ -72,6 +72,9 @@ def wedge(M):
     return [[M[i][c]*M[j][d]-M[i][d]*M[j][c] for c,d in PAIRS] for i,j in PAIRS]
 
 
+def wedge_square(M):
+    pairs=tuple(combinations(range(len(M)),2))
+    return [[M[i][a]*M[j][b]-M[i][b]*M[j][a] for a,b in pairs] for i,j in pairs]
 def wedge_rect(M):
     rows=tuple(combinations(range(len(M)),2))
     cols=tuple(combinations(range(len(M[0])),2))
@@ -163,7 +166,7 @@ def build():
         R=reps[g]
         R6=coord_action(U6,mm(R,U6))
         R8=coord_action(U8,mm(R,U8))
-        if mm(wedge(R6),Mcoord)!=mm(Mcoord,R8):
+        if mm(wedge_square(R6),Mcoord)!=mm(Mcoord,R8):
             intertwines=False
     assert intertwines
     return dict(hom_dim=hom_dim,full_rank=full,domain_V6_rank=rank6,
