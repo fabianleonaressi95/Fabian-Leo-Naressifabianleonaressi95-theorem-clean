@@ -56,7 +56,7 @@ V_8\hookrightarrow\mathfrak{sl}(S^-)\cong\mathfrak{sl}_4(\mathbb C).}
 \]
 This is the actual spinorial continuation: the Fano 8-module is realized as an 8D subspace of traceless operators on each chiral spinor. It is not identified with a 4D spinor, nor with the full 8D Fock module.
 
-The central \(-I\in Spin(6)\) acts by \(-I_4\) on each chiral spinor, but by conjugation acts trivially on every \(B_k^\pm\). Hence the \(V_8\) endomorphism action factors through \(GL(3,2)\), as it must.
+The exact commutant calculation for the six generator blocks gives \(\dim\operatorname{End}_{2.GL(3,2)}(S^+)=\dim\operatorname{End}_{2.GL(3,2)}(S^-)=1\); hence both chiral 4D modules are irreducible over \(\mathbb Q(i,\sqrt7)\). The central \(-I\in Spin(6)\) acts by \(-I_4\) on each chiral spinor, but by conjugation acts trivially on every \(B_k^\pm\). Hence the \(V_8\) endomorphism action factors through \(GL(3,2)\), as it must.
 
 ## 4. Status
 
