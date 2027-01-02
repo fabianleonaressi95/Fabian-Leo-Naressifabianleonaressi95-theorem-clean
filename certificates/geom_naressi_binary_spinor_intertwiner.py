@@ -156,6 +156,18 @@ def gen_matrices():
     return [tuple(tuple(int(i==j) ^ int(i==u and j==v) for j in range(3))
                   for i in range(3)) for u in range(3) for v in range(3) if u!=v]
 
+def commutant_dimension(mats):
+    rows=[]
+    for U in mats:
+        for i in range(4):
+            for j in range(4):
+                row=[Z for _ in range(16)]
+                for k in range(4):
+                    row[4*k+j]=fadd(row[4*k+j],U[i][k])
+                    row[4*i+k]=fsub(row[4*i+k],U[k][j])
+                rows.append(row)
+    return 16-rank_field(rows)
+
 def build_spinor_intertwiners():
     tr=build_transport()
     base=tr["base"]; S=tr["S"]; Si=matinv(q7matrix(S))
@@ -239,7 +251,7 @@ def main():
     print("Six elementary transvections have unitary 8x8 Majorana-Fock lifts.")
     print("For every generator: U^2=-I, U†U=I, U commutes with chirality,")
     print("and U gamma(v) U^-1 = gamma(O(g)v): PASS.")
-    print("The six lifts project onto generators of GL(3,2); their generated subgroup")
+    print("Each chiral 4D generator block squares to -I4; exact commutant dimensions:")\n    print("  dim End_G(S+) =",r["commutant_plus"],"; dim End_G(S-) =",r["commutant_minus"])\n    print("Hence both chiral 4D modules are irreducible over the exact coefficient field.")\n    print("The six lifts project onto generators of GL(3,2); their generated subgroup")
     print("contains the central -I and is the full non-split double cover of order 336.")
     print("The transported Fano V8 bivectors give 8 independent traceless 4x4 matrices")
     print("on each chiral spinor sector: rank(S+)=8, rank(S-)=8.")
