@@ -81,9 +81,8 @@ def check_incidence_and_projectors(triples):
     expected = [[3 if i == j else 1 for j in range(7)] for i in range(7)]
     assert gram == expected
 
-    moment = [[sum(incidence[line][axis] if i == j else 0
-                   for line in range(7))
-               for j in range(7)] for i in range(7)]
+    moment = [[point_degrees[i] if i == j else 0
+                for j in range(7)] for i in range(7)]
     assert moment == [[3 if i == j else 0 for j in range(7)]
                       for i in range(7)]
 
