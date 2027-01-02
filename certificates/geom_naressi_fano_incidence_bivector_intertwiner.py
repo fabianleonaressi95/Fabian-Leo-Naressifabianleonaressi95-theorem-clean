@@ -71,6 +71,27 @@ def Wrep(g):
 def wedge(M):
     return [[M[i][c]*M[j][d]-M[i][d]*M[j][c] for c,d in PAIRS] for i,j in PAIRS]
 
+
+def wedge_rect(M):
+    rows=tuple(combinations(range(len(M)),2))
+    cols=tuple(combinations(range(len(M[0])),2))
+    return [[M[a][c]*M[b][d]-M[a][d]*M[b][c] for c,d in cols] for a,b in rows]
+def pivots(a):
+    z=[[Q(x) for x in row] for row in a]; m=len(z); n=len(z[0]); r=0; out=[]
+    for col in range(n):
+        p=next((i for i in range(r,m) if z[i][col]),None)
+        if p is None: continue
+        z[r],z[p]=z[p],z[r]; d=z[r][col]; z[r]=[x/d for x in z[r]]
+        for i in range(m):
+            if i!=r and z[i][col]:
+                d=z[i][col]; z[i]=[z[i][j]-d*z[r][j] for j in range(n)]
+        out.append(col); r+=1
+        if r==m: break
+    return tuple(out)
+def coord_action(U,RU):
+    pr=pivots(tr(U))
+    return mm(inv([U[i] for i in pr]),[RU[i] for i in pr])
+
 SEEDS=((1,0),(2,3),(1,6),(6,2),(1,12),(3,9))
 def build():
     assert len(LINES)==7 and len(FLAGS)==21 and len(GL)==168
@@ -122,19 +143,53 @@ def build():
     Wpi=wedge(Pi6)
     pure6=[mm(mm(Wpi,A),Pi6) for A in maps]
     zero=all(not any(x for row in A for x in row) for A in pure6)
+    bivmaps=[mm(mm(Wpi,A),Pi8) for A in maps]
+    biv_rank=rank([[bivmaps[j][i][k] for j in range(6)]
+                   for i in range(91) for k in range(14)])
+    U6=[[Pi6[i][j] for j in range(6)] for i in range(14)]
+    cols8=(0,1,2,3,4,6,7,8)
+    U8=[[Pi8[i][j] for j in cols8] for i in range(14)]
+    C6=wedge_rect(U6)
+    Y=mm(bivmaps[0],U8)
+    pr=pivots(tr(C6))
+    Mcoord=mm(inv([C6[i] for i in pr]),[Y[i] for i in pr])
+    assert mm(C6,Mcoord)==Y
+    assert rank(Mcoord)==8
+    gens=tuple(tuple(tuple(int(i==j) ^ int(i==a and j==b) for j in range(3))
+                      for i in range(3))
+                for a in range(3) for b in range(3) if a!=b)
+    intertwines=True
+    for g in gens:
+        R=reps[g]
+        R6=coord_action(U6,mm(R,U6))
+        R8=coord_action(U8,mm(R,U8))
+        if mm(wedge(R6),Mcoord)!=mm(Mcoord,R8):
+            intertwines=False
+    assert intertwines
     return dict(hom_dim=hom_dim,full_rank=full,domain_V6_rank=rank6,
                 domain_V8_rank=rank8,restriction_V6_to_wedge2V6_zero=zero,
+                V8_to_wedge2V6_hom_rank=biv_rank,
+                V8_to_wedge2V6_injective_rank=rank(Mcoord),
+                V8_to_wedge2V6_intertwines=intertwines,
+                majorana_bivector_matrix=Mcoord,
                 map_nonzero_counts=[sum(x!=0 for row in A for x in row) for A in maps],
                 maps=maps,Pi6=Pi6,Pi8=Pi8)
 def main():
     r=build()
     assert (r["hom_dim"],r["full_rank"],r["domain_V6_rank"],r["domain_V8_rank"])==(6,6,2,4)
     assert r["restriction_V6_to_wedge2V6_zero"]
+    assert r["V8_to_wedge2V6_hom_rank"]==1
+    assert r["V8_to_wedge2V6_injective_rank"]==8
+    assert r["V8_to_wedge2V6_intertwines"]
     print("GEOM-NARESSI FANO-INCIDENCE BIVECTOR INTERTWINER: EXACT PASS")
     print("G=GL(3,2), |G|=168; dim W=14; dim Lambda^2(W)=91")
     print("dim Hom_G(W,Lambda^2 W)=6; six Reynolds maps independent and equivariant")
     print("source channels: V6 -> Lambda^2(W) rank 2; V8 -> Lambda^2(W) rank 4")
     print("pure V6 -> Lambda^2(V6) restriction: identically zero")
+    print("V8 -> Lambda^2(V6): unique nonzero channel, rank 8; exact intertwiner PASS")
+    print("15x8 Majorana-bivector coordinate matrix:")
+    for row in r["majorana_bivector_matrix"]:
+        print("  "+" ".join(str(x) for x in row))
     print("nonzero entries in six 91x14 maps:",r["map_nonzero_counts"])
     print("seed pairs (wedge-coordinate, source-coordinate):",SEEDS)
 if __name__=="__main__": main()
