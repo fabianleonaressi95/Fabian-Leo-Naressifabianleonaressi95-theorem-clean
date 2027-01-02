@@ -260,7 +260,6 @@ La sua pretesa di originalità dovrà concentrarsi su almeno un teorema nuovo, p
 
 Finché questi risultati non sono dimostrati e confrontati con la letteratura, il giudizio corretto è **SINTESI promettente; originalità matematica sostanziale OPEN**.
 
-
 ## 9. Struttura-madre GPOC: formulazione corretta e limiti del teorema di riduzione
 
 Questa sezione integra la proposta di una struttura-madre gerarchica. La parola “unificata” non significa che tutte le geometrie siano la stessa geometria o che condividano senza modifiche gli assiomi di Hilbert. Significa che vengono organizzate come strutture collegate da carte, restrizioni, rivestimenti, quozienti e cambi di algebra, con i dati aggiuntivi dichiarati esplicitamente.
@@ -378,8 +377,6 @@ Non è ancora dimostrato il più forte **Teorema di Generazione Universale**, se
 - **CORRECTION:** il doppio rivestimento orientato ha coppie antipodali di punti, per le quali l'unicità della retta fallisce.
 - **OPEN:** un unico teorema di generazione che colleghi in modo canonico R/C/H/O, Majorana e l'ipercubo \(Q_6\).
 
-
-
 ### 9.8 Antipodalità, diametri e fasci di cerchi massimi — principio PAE
 
 Questa sottosezione formalizza il fatto geometrico che ogni punto di una circonferenza possiede un unico punto antipodale rispetto al centro e che, sulla sfera rotonda, ogni cerchio massimo passante per un punto passa anche per il suo antipodo. È importante distinguere il fatto metrico dall'incidenza.
@@ -415,3 +412,54 @@ Per ogni cerchio massimo \(C_n=\{X\in S_g^2(R):g(n,X)=0\}\), se \(P\in C_n\), al
 - L'antipodalità non è una nuova relazione di incidenza: è un'involuzione metrica/topologica compatibile con l'incidenza dei cerchi massimi.
 
 **Stato epistemico:** PROVED (standard, nel modello rotondo); SINTESI (inserimento come principio nominato nella GPOC); non è un assioma universale indipendente.
+
+### 9.9 Relatività dell'orizzonte e parallelismo affine
+
+Questa sottosezione precisa il ruolo dell'infinito. Il parallelismo non è una proprietà definita dalla sola incidenza proiettiva: diventa una relazione affine quando si sceglie una retta da dichiarare “retta all'infinito”. Una volta scelta tale retta, il parallelismo è dimostrabile nel modello e non è una congettura.
+
+**Definizione (completamento proiettivo affine).** Sia (V=\mathbb R^3), sia (w\in V^*\setminus\{0\}), e si ponga (H=\ker w). Nel piano proiettivo ordinario
+\[
+\mathbb P(V)=(V\setminus\{0\})/\mathbb R^*,
+\]
+la retta
+\[
+\ell_\infty=\mathbb P(H)
+\]
+è scelta come retta all'infinito. Il suo complementare
+\[
+\mathcal A_w=\mathbb P(V)\setminus\ell_\infty
+\]
+è un piano affine. La carta (w(v)\ne0) ammette il rappresentante unico normalizzato (w(v)=1), e quindi identifica (mathcal A_w) con (H) (dopo aver fissato un'origine affine, equivalentemente una sezione (w(v)=1)).
+
+**Definizione (parallelismo relativo all'orizzonte).** Siano (r,s\) due rette affini distinte di (mathcal A_w), e siano \(\bar r,\bar s\) le loro chiusure proiettive. Si definisce
+\[
+r\parallel_w s
+\quad\Longleftrightarrow\quad
+\bar r\cap\bar s\in\ell_\infty.
+\]
+Nel piano proiettivo reale, due rette proiettive distinte hanno un unico punto d'intersezione. Pertanto, per ogni punto affine (P\notin r), esiste una e una sola retta affine per (P) parallela a (r): è la retta che passa per (P) e per il punto improprio (\bar r\cap\ell_\infty). Questo è il teorema affine delle parallele, conseguenza della struttura di piano proiettivo reale più la scelta di (\ell_\infty).
+
+**Formulazione nella copertura orientata.** Nel modello
+\[
+\mathbb P^+(V)=(V\setminus\{0\})/\mathbb R_{>0}\cong S^2,
+\]
+la retta all'infinito ordinaria si solleva alla circonferenza
+\[
+\ell_\infty^+=\{[h]_+:h\in H\setminus\{0\}\}\cong S^1.
+\]
+Ogni punto improprio non orientato di \(\ell_\infty\cong\mathbb{RP}^1\) ha due sollevamenti antipodali su \(\ell_\infty^+\). La chiusura orientata di una retta affine incontra l'orizzonte orientato in una coppia antipodale; dunque, nel rivestimento (S^2), il parallelismo va formulato tramite l'uguaglianza della coppia \(\{u,-u\}\), non scegliendo arbitrariamente uno dei due punti. Il quoziente antipodale restituisce il singolo punto improprio usuale.
+
+**Principio di Relatività dell'Orizzonte (PRO) — formulazione precisa.** Se si sostituisce (w) con un altro covettore non nullo (w'), in generale cambia la retta dichiarata all'infinito e quindi cambia la relazione affine (\parallel_w). La struttura proiettiva (mathbb P(V)) e la sua incidenza restano invariate; cambia la sua decomposizione in orizzonte e carta affine. Più precisamente, ogni scelta di retta proiettiva come orizzonte produce una struttura affine sul complementare. Non si afferma che la metrica euclidea sia preservata: per ottenere la geometria euclidea occorre inoltre scegliere un prodotto scalare positivo su (H). La metrica non è determinata dalla sola scelta dell'orizzonte.
+
+**Distinzione rispetto alle geometrie non euclidee.**
+- Il piano affine ottenuto dal piano proiettivo reale scegliendo una retta all'infinito soddisfa l'unicità della parallela nel senso affine.
+- Il modello iperbolico di Klein usa una regione propria di un piano proiettivo e una metrica/struttura di incidenza geodetica specifica: le sue “parallele” iperboliche non si ottengono semplicemente cambiando la retta all'infinito di un piano affine reale standard.
+- Sulla sfera rotonda, le geodetiche sono cerchi massimi e due cerchi massimi distinti si incontrano in due punti antipodali: non esistono parallele geodetiche distinte.
+
+**Chiarimento epistemico: “all'infinito è indimostrabile”.** La frase è impropria. Nel completamento proiettivo, i punti all'infinito sono punti definiti formalmente dalla retta \(\ell_\infty\), e le loro proprietà d'incidenza si dimostrano come quelle degli altri punti. Ciò che non segue dai soli assiomi d'incidenza e ordine di Hilbert è l'unicità della parallela: essa è una proprietà affine/euclidea aggiunta (equivalente, nei sistemi assiomatici usuali, alla forma euclidea del postulato delle parallele). Una volta fissato il modello proiettivo-affine sopra, l'unicità segue dal teorema d'incidenza proiettiva.
+
+**Stato epistemico.**
+- **PROVED (standard):** dato un piano proiettivo reale e una retta \(\ell_\infty\), il complementare è un piano affine e vale l'unicità della parallela.
+- **PROVED (standard):** nella copertura orientata (S^2\), un punto improprio non orientato si solleva a una coppia antipodale; il parallelismo deve identificare tale coppia.
+- **SINTESI:** il nome “Principio di Relatività dell'Orizzonte” per l'osservazione che il parallelismo affine dipende dalla scelta di \(\ell_\infty\).
+- **OPEN:** una classificazione, interna al programma GPOC, delle strutture metriche ammissibili per orizzonti diversi e delle trasformazioni che le collegano.
