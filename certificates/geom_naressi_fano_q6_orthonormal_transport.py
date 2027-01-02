@@ -2,6 +2,9 @@
 """Exact Q(sqrt(7)) transport of the Fano V8 -> Majorana bivector intertwiner."""
 from fractions import Fraction as Q
 from itertools import combinations
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from certificates.geom_naressi_fano_incidence_bivector_intertwiner import (
     build, mm, tr, inv, coord_action, wedge_square, act
 )
