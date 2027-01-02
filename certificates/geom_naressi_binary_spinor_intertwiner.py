@@ -156,6 +156,55 @@ def gen_matrices():
     return [tuple(tuple(int(i==j) ^ int(i==u and j==v) for j in range(3))
                   for i in range(3)) for u in range(3) for v in range(3) if u!=v]
 
+def m3mul(a,b):
+    return tuple(tuple(sum(a[i][k]*b[k][j] for k in range(3))%2
+                       for j in range(3)) for i in range(3))
+def trace_block(U,indices):
+    return sumf(U[i][i] for i in indices)
+def matrix_order(U):
+    P=eye(8)
+    for n in range(1,29):
+        P=matmul(P,U)
+        if meq(P,eye(8)): return n
+    raise AssertionError("binary group element order exceeded 28")
+def binary_character_audit(lifts,plus,minus):
+    I3=((1,0,0),(0,1,0),(0,0,1))
+    representatives={I3:eye(8)}
+    queue=[I3]
+    pos=0
+    while pos<len(queue):
+        g0=queue[pos]; pos+=1
+        U0=representatives[g0]
+        for gg,Og,Ug in lifts:
+            gn=m3mul(g0,gg); Un=matmul(U0,Ug)
+            if gn not in representatives:
+                representatives[gn]=Un; queue.append(gn)
+            else:
+                old=representatives[gn]
+                assert meq(Un,old) or meq(Un,mscale(old,MINUS_ONE))
+    assert len(representatives)==168
+    hist={}
+    for U in representatives.values():
+        for V in (U,mscale(U,MINUS_ONE)):
+            key=(matrix_order(V),trace_block(V,plus),trace_block(V,minus))
+            hist[key]=hist.get(key,0)+1
+    t7p=(Q(1,2),Q(0),Q(0),Q(1,2))
+    t7m=(Q(1,2),Q(0),Q(0),Q(-1,2))
+    t14p=(Q(-1,2),Q(0),Q(0),Q(1,2))
+    t14m=(Q(-1,2),Q(0),Q(0),Q(-1,2))
+    expected={
+        (1,(Q(4),Q(0),Q(0),Q(0)),(Q(4),Q(0),Q(0),Q(0))):1,
+        (2,(Q(-4),Q(0),Q(0),Q(0)),(Q(-4),Q(0),Q(0),Q(0))):1,
+        (3,(Q(1),Q(0),Q(0),Q(0)),(Q(1),Q(0),Q(0),Q(0))):56,
+        (4,Z,Z):42,
+        (6,(Q(-1),Q(0),Q(0),Q(0)),(Q(-1),Q(0),Q(0),Q(0))):56,
+        (7,t7p,t7m):24,(7,t7m,t7p):24,
+        (8,Z,Z):84,
+        (14,t14p,t14m):24,(14,t14m,t14p):24,
+    }
+    assert hist==expected,(hist,expected)
+    return {"order":2*len(representatives),"hist":hist,"character_table_match":True}
+
 def commutant_dimension(mats):
     rows=[]
     for U in mats:
@@ -248,10 +297,11 @@ def build_spinor_intertwiners():
     assert rank_field(flatm)==8
     commp=commutant_dimension(Uplus); commm=commutant_dimension(Uminus)
     assert commp==commm==1
+    char_audit=binary_character_audit(lifts,plus,minus)
     for U in Uplus+Uminus:
         assert meq(matmul(U,U),mscale(eye(4),MINUS_ONE))
     return {"lifts":lifts,"bivectors":biv,"plus":Bplus,"minus":Bminus,
-            "Uplus":Uplus,"Uminus":Uminus,"commutant_plus":commp,"commutant_minus":commm,
+            "Uplus":Uplus,"Uminus":Uminus,"commutant_plus":commp,"commutant_minus":commm,\n            "binary_group_order":char_audit["order"],"character_table_match":char_audit["character_table_match"],"character_histogram":char_audit["hist"],
             "plus_indices":plus,"minus_indices":minus}
 
 def main():
@@ -263,7 +313,7 @@ def main():
     print("Each chiral 4D generator block squares to -I4.")
     print("Exact commutant dimensions: dim End_G(S+) =",r["commutant_plus"],
           "; dim End_G(S-) =",r["commutant_minus"])
-    print("Both chiral 4D modules are irreducible over the exact coefficient field.")
+    print("Both chiral 4D modules are irreducible over the exact coefficient field.")\n    print("BFS enumerates the 168 quotient elements and both lifts: binary order =",r["binary_group_order"])\n    print("Exact chiral character histogram matches the two faithful degree-4 SL(2,7) characters:",r["character_table_match"])
     print("The six lifts project onto generators of GL(3,2); their generated subgroup")
     print("contains the central -I and is the full non-split double cover of order 336.")
     print("The transported Fano V8 bivectors give 8 independent traceless 4x4 matrices")
