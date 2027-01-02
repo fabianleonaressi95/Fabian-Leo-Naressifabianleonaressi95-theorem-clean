@@ -1,0 +1,32 @@
+name: GEOM-NARESSI binary Spinor intertwiner
+on:
+  push:
+    paths:
+      - "certificates/geom_naressi_binary_spinor_intertwiner.py"
+      - "certificates/geom_naressi_cartan_quaternionic_spinor_bridge.py"
+      - "certificates/geom_naressi_fano_q6_orthonormal_transport.py"
+      - "certificates/geom_naressi_fano_incidence_bivector_intertwiner.py"
+      - "tests/test_geom_naressi_binary_spinor_intertwiner.py"
+      - ".github/workflows/geom-naressi-binary-spinor-intertwiner.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_naressi_binary_spinor_intertwiner.py"
+      - "certificates/geom_naressi_cartan_quaternionic_spinor_bridge.py"
+      - "certificates/geom_naressi_fano_q6_orthonormal_transport.py"
+      - "certificates/geom_naressi_fano_incidence_bivector_intertwiner.py"
+      - "tests/test_geom_naressi_binary_spinor_intertwiner.py"
+      - ".github/workflows/geom-naressi-binary-spinor-intertwiner.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python certificates/geom_naressi_binary_spinor_intertwiner.py
+      - run: python certificates/geom_naressi_cartan_quaternionic_spinor_bridge.py
+      - run: python -m unittest discover -s tests -p "test_geom_naressi_binary_spinor_intertwiner.py" -v
