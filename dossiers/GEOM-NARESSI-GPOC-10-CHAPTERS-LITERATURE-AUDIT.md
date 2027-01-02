@@ -379,22 +379,23 @@ Non è ancora dimostrato il più forte **Teorema di Generazione Universale**, se
 - **OPEN:** un unico teorema di generazione che colleghi in modo canonico R/C/H/O, Majorana e l'ipercubo \(Q_6\).
 
 
+
 ### 9.8 Antipodalità, diametri e fasci di cerchi massimi — principio PAE
 
 Questa sottosezione formalizza il fatto geometrico che ogni punto di una circonferenza possiede un unico punto antipodale rispetto al centro e che, sulla sfera rotonda, ogni cerchio massimo passante per un punto passa anche per il suo antipodo. È importante distinguere il fatto metrico dall'incidenza.
 
-Sia (V=\mathbb R^3) munito di un prodotto scalare positivo definito (g), e sia
+Sia \(V=\mathbb R^3\) munito di un prodotto scalare positivo definito \(g\), e sia
 \[
 S_g^2(R)=\{x\in V:g(x,x)=R^2\}.
 \]
-Per ogni (P\in S_g^2(R)), si definisce il suo antipodo
+Per ogni \(P\in S_g^2(R)\), si definisce il suo antipodo
 \[
 A(P)=-P.
 \]
 Allora:
-1. (A(A(P))=P) e (A(P)\ne P);
-2. (d_g(P,A(P))=\pi R), quindi (A(P)) è l'unico punto della sfera alla massima distanza geodetica da (P);
-3. ogni cerchio massimo contenente (P) contiene anche (A(P)).
+1. \(A(A(P))=P\) e \(A(P)\ne P\);
+2. \(d_g(P,A(P))=\pi R\), quindi \(A(P)\) è l'unico punto della sfera alla massima distanza geodetica da \(P\);
+3. ogni cerchio massimo contenente \(P\) contiene anche \(A(P)\).
 
 **Dimostrazione.** La mappa antipodale è un'involuzione senza punti fissi sulla sfera. Inoltre
 \[
@@ -402,15 +403,15 @@ Allora:
 \qquad
 d_g(P,-P)=R\arccos(-1)=\pi R.
 \]
-Per ogni cerchio massimo (C_n=\{X\in S_g^2(R):g(n,X)=0\}), se (P\in C_n), allora (g(n,-P)=-g(n,P)=0), dunque anche (-P\in C_n). \(\square\)
+Per ogni cerchio massimo \(C_n=\{X\in S_g^2(R):g(n,X)=0\}\), se \(P\in C_n\), allora \(g(n,-P)=-g(n,P)=0\), dunque anche \(-P\in C_n\). \(\square\)
 
-**Fascio dei cerchi massimi per una coppia antipodale.** Fissato (P\), i cerchi massimi che contengono (P) e (-P) sono parametrizzati dalle normali unitarie (n\in S_g^2(1)\cap P^\perp). Se si considerano cerchi orientati, (n) e (-n) rappresentano le due orientazioni opposte e il parametro è una circonferenza (S^1). Se si dimentica l'orientazione del cerchio, si identifica (n\sim -n) e il fascio è parametrizzato da \(\mathbb{RP}^1\). Ne segue che la coppia antipodale non determina un cerchio massimo unico: determina un asse e un fascio di cerchi massimi.
+**Fascio dei cerchi massimi per una coppia antipodale.** Fissato \(P\), i cerchi massimi che contengono \(P\) e \(-P\) sono parametrizzati dalle normali unitarie \(n\in S_g^2(1)\cap P^\perp\). Se si considerano cerchi orientati, \(n\) e \(-n\) rappresentano le due orientazioni opposte e il parametro è una circonferenza \(S^1\). Se si dimentica l'orientazione del cerchio, si identifica \(n\sim -n\) e il fascio è parametrizzato da \(\mathbb{RP}^1\). Ne segue che la coppia antipodale non determina un cerchio massimo unico: determina un asse e un fascio di cerchi massimi.
 
-**Principio di Antipodalità Equidistante (PAE) — status.** Il PAE è il nome assegnato in questo dossier al lemma metrico appena dimostrato. Non va aggiunto come assioma indipendente alla struttura generale `\mathcal G_{\rm GPOC}`: nel ramo sferico segue dalla specializzazione a una forma positiva globale e dalla metrica rotonda. In una circonferenza di raggio (R), la formulazione corrispondente è che a ogni punto (P) corrisponde l'unico antipodo (A(P)) a distanza d'arco (\pi R); non significa che ogni coppia di punti della circonferenza sia antipodale.
+**Principio di Antipodalità Equidistante (PAE) — status.** Il PAE è il nome assegnato in questo dossier al lemma metrico appena dimostrato. Non va aggiunto come assioma indipendente alla struttura generale \(\mathcal G_{\rm GPOC}\): nel ramo sferico segue dalla specializzazione a una forma positiva globale e dalla metrica rotonda. In una circonferenza di raggio \(R\), la formulazione corrispondente è che a ogni punto \(P\) corrisponde l'unico antipodo \(A(P)\) a distanza d'arco \(\pi R\); non significa che ogni coppia di punti della circonferenza sia antipodale.
 
 **Conseguenza per G1.2–G1.3.**
-- G1.2 deve escludere (Q=\pm P) per l'unicità del cerchio massimo: per (Q=-P) vi è un intero fascio di cerchi massimi incidenti.
-- Per due cerchi massimi distinti, le normali (n,m) non parallele determinano l'asse (n\times m), e l'intersezione sferica è la coppia antipodale \(\{P,-P\}\). L'ordine delle rette orientate e l'orientazione ambientale possono selezionare un rappresentante secondo una convenzione esplicita; l'incidenza non seleziona da sola uno dei due.
+- G1.2 deve escludere \(Q=\pm P\) per l'unicità del cerchio massimo: per \(Q=-P\) vi è un intero fascio di cerchi massimi incidenti.
+- Per due cerchi massimi distinti, le normali \(n,m\) non parallele determinano, dopo aver fissato l'orientazione e il prodotto scalare ambientali, l'asse rappresentato da \(n\times_g m\); l'intersezione sferica è la coppia antipodale \(\{P,-P\}\). L'ordine delle rette orientate e l'orientazione ambientale possono selezionare un rappresentante secondo una convenzione esplicita; l'incidenza non seleziona da sola uno dei due.
 - L'antipodalità non è una nuova relazione di incidenza: è un'involuzione metrica/topologica compatibile con l'incidenza dei cerchi massimi.
 
 **Stato epistemico:** PROVED (standard, nel modello rotondo); SINTESI (inserimento come principio nominato nella GPOC); non è un assioma universale indipendente.
