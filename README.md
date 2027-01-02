@@ -77,6 +77,7 @@ Evidence status for this bridge:
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 | GEOM-BB-07 | Pappo e Desargues su fasce equatoriali nella vesica, con etichettatura trifase | `PROVED` (identità proiettive esatte); `CONDITIONAL` (embedding); `OPEN` (canonicità BBGN) |
 | GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
+| GEOM-NARESSI-01 | Majorana–Singer–Fano, seven quaternionic octonion subalgebras, positive G2 3-form, and signed monomial lifts | EXACT_CERTIFICATE for finite identities; Majorana-star identification and Q6 bridge OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
