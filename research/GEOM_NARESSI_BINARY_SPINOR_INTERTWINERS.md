@@ -63,7 +63,7 @@ The central \(-I\in Spin(6)\) acts by \(-I_4\) on each chiral spinor, but by con
 **EXACT_CERTIFICATE**
 - Six explicit \(8\times8\) unitary Spin lifts of the elementary transvections, with square \(-I_8\).
 - Exact Clifford conjugation implements the orthogonal Q6 action on all six Majorana generators.
-- Both chiral 4D sectors are preserved.
+- Both chiral 4D sectors are preserved, and their exact generator commutants have dimension one (irreducibility certificate).
 - The Fano \(V_8\) embeds injectively and equivariantly into each \(\mathfrak{sl}_4(\mathbb C)\) by the Clifford bivector action.
 
 **PROVED**
