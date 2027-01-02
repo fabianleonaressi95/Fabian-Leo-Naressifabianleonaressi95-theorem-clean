@@ -1,0 +1,27 @@
+name: GEOM-NARESSI-01 Fano Octonion Majorana Exact Audit
+on:
+  push:
+    paths:
+      - "certificates/geom_naressi_01_fano_octonion_majorana.py"
+      - "tests/test_geom_naressi_01_fano_octonion.py"
+      - ".github/workflows/geom-naressi-01-fano-octonion-majorana.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_naressi_01_fano_octonion_majorana.py"
+      - "tests/test_geom_naressi_01_fano_octonion.py"
+      - ".github/workflows/geom-naressi-01-fano-octonion-majorana.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Fano-octonion-Majorana audit
+        run: python certificates/geom_naressi_01_fano_octonion_majorana.py
+      - name: Run focused unit test
+        run: python -m unittest discover -s tests -p 'test_geom_naressi_01_fano_octonion.py' -v
