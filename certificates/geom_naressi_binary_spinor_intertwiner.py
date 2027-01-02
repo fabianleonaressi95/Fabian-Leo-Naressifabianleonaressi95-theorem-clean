@@ -235,6 +235,10 @@ def build_spinor_intertwiners():
             assert sumf(B[i][i] for i in range(8))==Z
 
     Bplus=[]; Bminus=[]
+    Uplus=[]; Uminus=[]
+    for g,O,U in lifts:
+        Uplus.append([[U[i][j] for j in plus] for i in plus])
+        Uminus.append([[U[i][j] for j in minus] for i in minus])
     for B in biv:
         Bplus.append([[B[i][j] for j in plus] for i in plus])
         Bminus.append([[B[i][j] for j in minus] for i in minus])
@@ -242,7 +246,12 @@ def build_spinor_intertwiners():
     flatm=[[Bminus[k][i][j] for k in range(8)] for i in range(4) for j in range(4)]
     assert rank_field(flatp)==8
     assert rank_field(flatm)==8
+    commp=commutant_dimension(Uplus); commm=commutant_dimension(Uminus)
+    assert commp==commm==1
+    for U in Uplus+Uminus:
+        assert meq(matmul(U,U),mscale(eye(4),MINUS_ONE))
     return {"lifts":lifts,"bivectors":biv,"plus":Bplus,"minus":Bminus,
+            "Uplus":Uplus,"Uminus":Uminus,"commutant_plus":commp,"commutant_minus":commm,
             "plus_indices":plus,"minus_indices":minus}
 
 def main():
@@ -251,7 +260,11 @@ def main():
     print("Six elementary transvections have unitary 8x8 Majorana-Fock lifts.")
     print("For every generator: U^2=-I, U†U=I, U commutes with chirality,")
     print("and U gamma(v) U^-1 = gamma(O(g)v): PASS.")
-    print("Each chiral 4D generator block squares to -I4; exact commutant dimensions:")\n    print("  dim End_G(S+) =",r["commutant_plus"],"; dim End_G(S-) =",r["commutant_minus"])\n    print("Hence both chiral 4D modules are irreducible over the exact coefficient field.")\n    print("The six lifts project onto generators of GL(3,2); their generated subgroup")
+    print("Each chiral 4D generator block squares to -I4.")
+    print("Exact commutant dimensions: dim End_G(S+) =",r["commutant_plus"],
+          "; dim End_G(S-) =",r["commutant_minus"])
+    print("Both chiral 4D modules are irreducible over the exact coefficient field.")
+    print("The six lifts project onto generators of GL(3,2); their generated subgroup")
     print("contains the central -I and is the full non-split double cover of order 336.")
     print("The transported Fano V8 bivectors give 8 independent traceless 4x4 matrices")
     print("on each chiral spinor sector: rank(S+)=8, rank(S-)=8.")
