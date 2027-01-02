@@ -259,3 +259,121 @@ La sua pretesa di originalità dovrà concentrarsi su almeno un teorema nuovo, p
 - una costruzione equivarante Fano–Majorana–Q6.
 
 Finché questi risultati non sono dimostrati e confrontati con la letteratura, il giudizio corretto è **SINTESI promettente; originalità matematica sostanziale OPEN**.
+
+
+## 9. Struttura-madre GPOC: formulazione corretta e limiti del teorema di riduzione
+
+Questa sezione integra la proposta di una struttura-madre gerarchica. La parola “unificata” non significa che tutte le geometrie siano la stessa geometria o che condividano senza modifiche gli assiomi di Hilbert. Significa che vengono organizzate come strutture collegate da carte, restrizioni, rivestimenti, quozienti e cambi di algebra, con i dati aggiuntivi dichiarati esplicitamente.
+
+### 9.1 Notazione: evitare l'ambiguità di T²
+
+Il quoziente
+\[
+\mathcal P^+ (V)=(V\setminus\{0\})/\mathbb R_{>0}
+\]
+è lo spazio delle semirette orientate. Se \(V=\mathbb R^3\), la normalizzazione per una norma euclidea dà \(\mathcal P^+(\mathbb R^3)\cong S^2\). Il quoziente ulteriore per l'antipodia è
+\[
+\mathbb{RP}^2=S^2/(u\sim -u).
+\]
+In questo dossier si può mantenere il nome di progetto \(\mathbb T^2_{\rm ori}\) per il piano proiettivo orientato, ma va sempre dichiarato: il simbolo standard \(T^2\) indica normalmente il toro \(S^1\times S^1\), non la sfera. La notazione non deve generare confusione topologica.
+
+### 9.2 Struttura-madre come struttura multipla
+
+Una struttura GPOC euclidea bidimensionale non è soltanto una terna \((\mathcal P,\mathcal L,\in)\). Una presentazione adeguata è
+\[
+\mathfrak G_{\rm GPOC}=
+(V,\mathbb R_{>0},\mathcal P^+,\mathcal L^+,\in,\omega,H,g_H,\mathcal U_+),
+\]
+dove:
+- \(V=\mathbb R^3\);
+- \(\mathcal P^+=(V\setminus\{0\})/\mathbb R_{>0}\);
+- \(\mathcal L^+=((V^*)\setminus\{0\})/\mathbb R_{>0}\), con una retta rappresentata da un covettore orientato \([\ell]_+\);
+- \([v]_+\in[\ell]_+\) se e solo se \(\ell(v)=0\);
+- \(\omega([v_0]_+,[v_1]_+,[v_2]_+)=\operatorname{sgn}\det(v_0,v_1,v_2)\), ben definita perché i riscalamenti ammessi sono positivi;
+- \(H=\ker(w)\), dove \(w\in V^*\setminus\{0\}\) fissa l'orizzonte;
+- \(g_H\) è un prodotto scalare positivo definito su \(H\), dato aggiuntivo non determinato dall'incidenza;
+- \(\mathcal U_+=\{[v]_+:w(v)>0\}\) è la carta affine positiva.
+
+La funzione \(\omega\) è una funzione di orientazione (chirotope di rango 3 nel caso real-realizzabile). Non è, da sola, la relazione ternaria di interposizione di Hilbert. La relazione di betweenness è definita sulla carta affine tramite parametro:
+\[
+A*B*C\iff B=(1-t)A+tC\quad\text{per un }t\in(0,1).
+\]
+La funzione \(\omega\) registra l'orientazione e l'allineamento; il parametro affine registra quale punto è fra gli altri due.
+
+**Avvertenza di incidenza:** in \(S^2\), i punti antipodali \([v]_+\) e \([-v]_+\) sono distinti come punti orientati, ma appartengono a ogni grande cerchio che passa per \(v\). Quindi non esiste una retta unica per una coppia antipodale. L'assioma di unicità della retta per due punti vale nella carta \(w(v)>0\), non sull'intero doppio rivestimento. Due rette proiettive distinte si incontrano invece in una coppia di punti antipodali.
+
+### 9.3 Teorema di riduzione affine — versione corretta
+
+**Teorema.** Sia \(V=\mathbb R^3\), sia \(w(X,Y,W)=W\), e sia \(H=\ker w\). Si fissi su \(H\) il prodotto scalare
+\[
+g_H((x,y,0),(x',y',0))=xx'+yy'.
+\]
+Allora la carta positiva
+\[
+\mathcal U_+=\{[X,Y,W]_+:W>0\}
+\]
+è canonicamente identificata con \(\mathbb R^2\) tramite
+\[
+\pi([X,Y,W]_+)=(X/W,Y/W),\qquad
+\pi^{-1}(x,y)=[x,y,1]_+.
+\]
+Sotto questa identificazione:
+1. l'incidenza ristretta a \(\mathcal U_+\) è l'incidenza affine standard;
+2. la funzione di orientazione determinante induce l'orientazione affine standard;
+3. la relazione di betweenness definita dal parametro affine è quella standard di \(\mathbb R^2\);
+4. la distanza indotta da \(g_H\) sui rappresentanti canonici è la distanza euclidea;
+5. le rette parallele sono quelle aventi lo stesso punto improprio (equivalentemente, la stessa direzione non orientata).
+
+**Dimostrazione.** La biiettività di \(\pi\) segue dalla normalizzazione positiva \(W=1\). Un covettore \((a,b,c)\) dà sulla carta l'equazione \(ax+by+c=0\). Per due punti distinti della carta, i rappresentanti normalizzati \((x_1,y_1,1)\), \((x_2,y_2,1)\) non sono antiparalleli; il loro prodotto vettoriale è non nullo e definisce l'unica retta affine non orientata che li contiene. I due segni del covettore rappresentano i due orientamenti della medesima retta geometrica: se \(\mathcal L^+\) mantiene entrambi, l'unicità vale per la retta sottostante non orientata, oppure per la retta orientata dopo aver fissato una convenzione di orientazione a partire dall'ordine dei due punti.
+
+Il determinante dei tre rappresentanti canonici coincide, a segno convenzionale, con il doppio dell'area orientata del triangolo affine. La betweenness è definita dal parametro \(t\in(0,1)\); gli assiomi di ordine lineare e Pasch seguono dalle proprietà dell'ordine reale e dalla linearità delle equazioni delle rette. Per \(P=(x_P,y_P)\) e \(Q=(x_Q,y_Q)\), la differenza dei rappresentanti canonici appartiene a \(H\), e
+\[
+g_H(\tilde Q-\tilde P,\tilde Q-\tilde P)
+=(x_Q-x_P)^2+(y_Q-y_P)^2.
+\]
+La completezza e la proprietà archimedea sono quelle di \(\mathbb R\) sulla retta affine. Infine, una retta affine \(ax+by+c=0\) ha direzione \((-b,a)\); per un punto esterno passa una e una sola retta affine con tale direzione. Questo prova la versione euclidea dei cinque gruppi, interpretando gli assiomi di incidenza per le rette geometriche non orientate e usando \(g_H\) come dato metrico indipendente. \(\square\)
+
+**Precisazione sul Gruppo III.** Non è la sola azione di \(SL(3,\mathbb R)\) a fornire il gruppo euclideo. La struttura euclidea è la coppia costituita dalla carta affine e dal prodotto scalare \(g_H\). Il suo gruppo di isometrie è \(E(2)=O(2)\ltimes\mathbb R^2\). Una particolare realizzazione matriciale in \(SL(3,\mathbb R)\) può richiedere restrizioni o scelte di rappresentanti; non si deve identificare senza verifica l'intero stabilizzatore proiettivo con \(E(2)\).
+
+### 9.4 Cosa cambia sulla sfera metrica
+
+Sulla stessa varietà \(S^2\), si può introdurre la metrica rotonda
+\[
+g_{S^2}=R^2 g_{\rm round},\qquad
+d_{S^2}(p,q)=R\arccos(p\cdot q).
+\]
+Le rette geodetiche sono grandi cerchi e i segmenti geodetici minori sono archi di grande cerchio. Questa è una struttura metrica diversa dalla metrica affine sulla carta \(W=1\). La forma semidefinita \(\operatorname{diag}(1,1,0)\) applicata alle differenze dei rappresentanti \(W=1\) produce la metrica euclidea affine; la forma positiva \(\operatorname{diag}(1,1,1)\) sui rappresentanti unitari produce la metrica rotonda solo dopo aver imposto la normalizzazione unitaria e aver usato la distanza angolare, non applicando la stessa formula di differenza affine.
+
+**Assiomi di Hilbert che non sopravvivono globalmente sulla sfera:**
+- **Incidenza I:** l'unicità della retta per due punti distinti fallisce per una coppia antipodale; due antipodi appartengono a infiniti grandi cerchi.
+- **Ordine II:** un grande cerchio è chiuso, non una retta linearmente ordinata come \(\mathbb R\); non esiste una betweenness globale che trasformi ogni grande cerchio in una retta di Hilbert. Si può definire ordine su archi scelti e in carte/emisferi.
+- **Parallele IV:** due grandi cerchi distinti si incontrano in una coppia antipodale; non esistono parallele geodetiche distinte.
+- **Congruenza III:** la congruenza va riformulata per segmenti sferici. Le lunghezze geodetiche sono limitate da \(\pi R\), quindi non si conserva la forma illimitata dell'assioma euclideo di trasporto di segmenti arbitrariamente lunghi.
+- **Continuità V:** la sfera è metricamente completa, ma ciò non ripristina gli assiomi globali di ordine lineare. La completezza sferica va enunciata nel linguaggio metrico/geodetico, non confusa con la completezza di una retta ordinata di Hilbert.
+
+Dunque il passaggio euclideo→sferico non è un mero cambio di matrice su una carta invariata: è un cambio della struttura metrica e del sistema geodetico, e richiede una nuova assiomatica locale/globale.
+
+### 9.5 Il passaggio da R a C, H e O: cosa è lecito affermare
+
+Il “cambio di algebra” non è un'unica operazione uniforme.
+
+- **R:** lo spazio proiettivo reale \(\mathbb{RP}^2\), con il suo doppio rivestimento orientato \(S^2\), e la carta affine \(\mathbb R^2\).
+- **C:** il piano proiettivo complesso \(\mathbb{CP}^2\), definito da rette complesse in \(\mathbb C^3\). La sua geometria Hermitiana e le sue carte affini sono strutture aggiuntive; non è semplicemente la “complessificazione” della sfera reale.
+- **H:** il piano proiettivo quaternionico \(\mathbb{HP}^2\) è definito tramite sottospazi quaternionici unidimensionali di \(\mathbb H^3\). L'associatività di \(\mathbb H\) permette la consueta costruzione di coordinate e incidenza. Il teorema di Pappo non vale in generale in questo piano non commutativo.
+- **O:** non si può definire \(\mathbb{OP}^2\) sostituendo ingenuamente \(\mathbb H\) con \(\mathbb O\) nella stessa algebra lineare: gli ottonioni non sono associativi. Il piano di Cayley/ottanioni richiede una costruzione specifica, ad esempio mediante la struttura eccezionale di Jordan delle matrici hermitiane \(3\times3\) su \(\mathbb O\); è un piano proiettivo non-desarguesiano di Moufang.
+- **Q6:** nel programma già adottato, \(Q_6=(\mathbb Z_2)^6\) è il reticolo/insieme dei vertici dell'ipercubo a sei dimensioni, con la relativa struttura cubicale. Non va identificato senza una mappa e una dimostrazione con una quadrica algebrica \(Q^6\subset\mathbb{CP}^7\). La notazione \(Q^6\) per una quadrica proiettiva di dimensione sei e \(Q_6\) per l'ipercubo sono oggetti diversi. Un eventuale legame con spinori, varietà isotrope o trialità è un ulteriore teorema da costruire, non una conseguenza automatica del cambio di algebra.
+
+### 9.6 Enunciato di specializzazione corretto
+
+Il risultato dimostrabile in questa fase è il **Teorema di Specializzazione Affine** della §9.3: la carta \(W>0\), dotata del prodotto scalare scelto su \(\ker W\), è isometrica e affine a \(\mathbb R^2\), e quindi soddisfa i cinque gruppi di Hilbert nella loro interpretazione standard.
+
+Non è ancora dimostrato il più forte **Teorema di Generazione Universale**, secondo cui un'unica struttura-madre genererebbe automaticamente, cambiando \(\mathbb A\), tutti i piani \(\mathbb{CP}^2\), \(\mathbb{HP}^2\), \(\mathbb{OP}^2\), le sfere di Majorana e \(Q_6\). Questo enunciato resta **OPEN** e deve essere scomposto in mappe specifiche con domini, codomini, invarianti e proprietà di equivarianza.
+
+### 9.7 Stato epistemico
+
+- **PROVED (standard):** \(\mathcal U_+\cong\mathbb R^2\) tramite \((X/W,Y/W)\).
+- **PROVED (standard):** con il prodotto scalare fissato su \(\ker W\), la carta è il piano euclideo e soddisfa gli assiomi di Hilbert.
+- **PROVED (standard):** \(S^2\) con metrica rotonda è una geometria sferica completa, senza parallele geodetiche globali.
+- **CORRECTION:** la funzione determinante \(\omega\) non è da sola una relazione di betweenness.
+- **CORRECTION:** il doppio rivestimento orientato ha coppie antipodali di punti, per le quali l'unicità della retta fallisce.
+- **OPEN:** un unico teorema di generazione che colleghi in modo canonico R/C/H/O, Majorana e l'ipercubo \(Q_6\).
