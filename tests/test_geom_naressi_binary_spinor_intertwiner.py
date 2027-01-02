@@ -9,5 +9,7 @@ class BinarySpinorIntertwinerTests(unittest.TestCase):
         self.assertEqual(len(r["minus"]),8)
         self.assertEqual(r["plus_indices"],(1,2,4,7))
         self.assertEqual(r["minus_indices"],(0,3,5,6))
+        self.assertEqual(r["commutant_plus"],1)
+        self.assertEqual(r["commutant_minus"],1)
 
 if __name__=="__main__": unittest.main()
