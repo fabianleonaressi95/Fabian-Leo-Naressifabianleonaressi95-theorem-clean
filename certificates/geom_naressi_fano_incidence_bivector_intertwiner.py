@@ -176,7 +176,7 @@ def build():
                 V8_to_wedge2V6_intertwines=intertwines,
                 majorana_bivector_matrix=Mcoord,
                 map_nonzero_counts=[sum(x!=0 for row in A for x in row) for A in maps],
-                maps=maps,Pi6=Pi6,Pi8=Pi8)
+                maps=maps,Pi6=Pi6,Pi8=Pi8,U6=U6,U8=U8,T=T,reps=reps,GramW=[[Q(2) if i//2==j//2 and i%2==j%2 else Q(1) if i//2==j//2 else Q(0) for j in range(14)] for i in range(14)])
 def main():
     r=build()
     assert (r["hom_dim"],r["full_rank"],r["domain_V6_rank"],r["domain_V8_rank"])==(6,6,2,4)
