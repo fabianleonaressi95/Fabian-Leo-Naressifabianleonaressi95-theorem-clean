@@ -107,8 +107,13 @@ def build():
     Gi=inv(Gram); middle=mm(mm(T,Gi),tr(T))
     Pi6=mm(mm(mm(Gi,tr(T)),inv(middle)),T)
     Pi8=[[Q(int(i==j))-Pi6[i][j] for j in range(14)] for i in range(14)]
+    # Six elementary transvections generate GL(3,2), so this is a full-group check.
+    gens=tuple(tuple(tuple(int(i==j) ^ int(i==a and j==b) for j in range(3))
+                      for i in range(3))
+                for a in range(3) for b in range(3) if a!=b)
+    assert all(g in reps for g in gens)
     for A in maps:
-        for g in GL:
+        for g in gens:
             assert mm(wedges[g],A)==mm(A,reps[g])
     full=rank([[maps[j][i][k] for j in range(6)] for i in range(91) for k in range(14)])
     M6=[mm(A,Pi6) for A in maps]; M8=[mm(A,Pi8) for A in maps]
