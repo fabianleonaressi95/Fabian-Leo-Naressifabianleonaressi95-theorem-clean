@@ -91,7 +91,7 @@ def build_transport():
         O=qmm(qmm(S,rg),Si)
         assert qeq(qmm(O,B6),qmm(B6,qmat(R6)))
         assert qeq(qmm(qwedge_square(O),MQ),qmm(MQ,qmat(R8)))
-    return {"B6":B6,"MQ":MQ,"H8":H8,"lambda":lam,"S":S}
+    return {"B6":B6,"MQ":MQ,"H8":H8,"lambda":lam,"S":S,"base":r}
 
 def main():
     r=build_transport()
