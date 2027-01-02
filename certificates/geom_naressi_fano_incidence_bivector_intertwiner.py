@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from itertools import combinations, product
 
 PTS=tuple(range(1,8))
-LINES=tuple(sorted({tuple(sorted((a,b,a^b)) for a,b in combinations(PTS,2))}))
+LINES=tuple(sorted({tuple(sorted((a,b,a^b))) for a,b in combinations(PTS,2)}))
 FLAGS=tuple((p,li) for li,L in enumerate(LINES) for p in L)
 LINE_INDEX={L:i for i,L in enumerate(LINES)}
 PAIRS=tuple(combinations(range(14),2))
