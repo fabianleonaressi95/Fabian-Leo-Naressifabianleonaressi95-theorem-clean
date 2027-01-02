@@ -301,7 +301,8 @@ def build_spinor_intertwiners():
     for U in Uplus+Uminus:
         assert meq(matmul(U,U),mscale(eye(4),MINUS_ONE))
     return {"lifts":lifts,"bivectors":biv,"plus":Bplus,"minus":Bminus,
-            "Uplus":Uplus,"Uminus":Uminus,"commutant_plus":commp,"commutant_minus":commm,\n            "binary_group_order":char_audit["order"],"character_table_match":char_audit["character_table_match"],"character_histogram":char_audit["hist"],
+            "Uplus":Uplus,"Uminus":Uminus,"commutant_plus":commp,"commutant_minus":commm,
+            "binary_group_order":char_audit["order"],"character_table_match":char_audit["character_table_match"],"character_histogram":char_audit["hist"],
             "plus_indices":plus,"minus_indices":minus}
 
 def main():
@@ -313,7 +314,9 @@ def main():
     print("Each chiral 4D generator block squares to -I4.")
     print("Exact commutant dimensions: dim End_G(S+) =",r["commutant_plus"],
           "; dim End_G(S-) =",r["commutant_minus"])
-    print("Both chiral 4D modules are irreducible over the exact coefficient field.")\n    print("BFS enumerates the 168 quotient elements and both lifts: binary order =",r["binary_group_order"])\n    print("Exact chiral character histogram matches the two faithful degree-4 SL(2,7) characters:",r["character_table_match"])
+    print("Both chiral 4D modules are irreducible over the exact coefficient field.")
+    print("BFS enumerates the 168 quotient elements and both lifts: binary order =",r["binary_group_order"])
+    print("Exact chiral character histogram matches the two faithful degree-4 SL(2,7) characters:",r["character_table_match"])
     print("The six lifts project onto generators of GL(3,2); their generated subgroup")
     print("contains the central -I and is the full non-split double cover of order 336.")
     print("The transported Fano V8 bivectors give 8 independent traceless 4x4 matrices")
