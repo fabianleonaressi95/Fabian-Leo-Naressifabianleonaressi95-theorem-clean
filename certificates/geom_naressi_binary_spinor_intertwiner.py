@@ -96,7 +96,7 @@ def kron(a,b):
     return [[fmul(a[i][j],b[k][l]) for j in range(len(a[0])) for l in range(len(b[0]))]
             for i in range(len(a)) for k in range(len(b))]
 def eye(n): return [[ONE if i==j else Z for j in range(n)] for i in range(n)]
-def q7matrix(a): return [[fromq7(x) for x in row] for row in a]
+def q7matrix(a): return [[fromq7(x) if isinstance(x,tuple) else fromq(x) for x in row] for row in a]
 def qmatrix(a): return [[fromq(x) for x in row] for row in a]
 def dotq7(x,y):
     return (sum((x[i][0]*y[i][0]+7*x[i][1]*y[i][1] for i in []),Q(0)),Q(0)) # unused
@@ -176,7 +176,7 @@ def build_spinor_intertwiners():
         B=[[Z for _ in range(8)] for _ in range(8)]
         for row,(i,j) in enumerate(pairs):
             Gij=matmul(gammas[i],gammas[j])
-            B=madd(B,mscale(Gij,fromq7(MQ[row][k])))
+            B=madd(B,mscale(Gij,fmul(fromq7(MQ[row][k]),fromq(Q(1,2)))))
         biv.append(B)
 
     lifts=[]
