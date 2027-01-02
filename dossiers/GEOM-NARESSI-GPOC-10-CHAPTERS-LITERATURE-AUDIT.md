@@ -467,69 +467,67 @@ Ogni punto improprio non orientato di \(\ell_\infty\cong\mathbb{RP}^1\) ha due s
 
 ### 9.10 Trasformazioni proiettive fra orizzonti e criterio di conservazione metrica
 
-Questa sezione rende esplicito il cambio di orizzonte della §9.9 mediante matrici. Si distinguono: (i) l'azione proiettiva, (ii) la trasformazione affine indotta quando l'orizzonte è preservato, (iii) la trasformazione fra carte affini con orizzonti diversi, e (iv) la conservazione della metrica.
+Questa sezione distingue con precisione due operazioni che non vanno confuse: (a) trasportare un orizzonte insieme a una trasformazione proiettiva; (b) mantenere fissa la carta di arrivo e scegliere un orizzonte diverso. Nel primo caso la mappa fra le carte è affine; nel secondo, la transizione fra le carte è generalmente frazionaria-lineare.
 
-#### 9.10.1 Azione proiettiva e trasporto dell'orizzonte
+#### 9.10.1 Due orizzonti sulla stessa retta proiettiva
 
-Sia (V=H\oplus\mathbb R e), con (w(h+te)=t), così che (H=\ker w\) è l'orizzonte iniziale. Sia (A\in GL(V)). La trasformazione proiettiva associata è
+Sia (V=\mathbb R^3). Siano (w,w'\in V^*\setminus\{0\}), con (H=\ker w), (H'=\ker w'). I complementari
 \[
-[A]:\mathbb P(V)\longrightarrow\mathbb P(V),\qquad [v]\longmapsto[Av].
+\mathcal A_w=\mathbb P(V)\setminus\mathbb P(H),\qquad
+\mathcal A_{w'}=\mathbb P(V)\setminus\mathbb P(H')
 \]
-L'immagine dell'orizzonte iniziale è
+sono due carte affini sullo stesso piano proiettivo. Dopo aver scelto sezioni (s_w,s_{w'}) con (w(s_w(x))=1) e (w'(s_{w'}(y))=1), la mappa identità proiettiva fra le due carte è in generale una trasformazione frazionaria-lineare.
+
+In coordinate omogenee, fissata una base e rappresentato un punto della prima carta da ((x_1,x_2,1)), si ottiene
 \[
-H'=A(H),\qquad w'=w\circ A^{-1},\qquad H'=\ker w'.
+f(x)=\frac{B x+b}{c^Tx+d},
 \]
-Quindi (A) induce una corrispondenza proiettiva fra la carta affine complementare a (H) e quella complementare a (H'). L'incidenza è preservata: punti collineari restano collineari e rette incidenti restano incidenti. Non è invece garantito che sia preservata la relazione di parallelismo definita dalle due scelte di orizzonte.
+su dove il denominatore è non nullo. Questa formula descrive il cambio fra due carte affini quando la carta di arrivo è fissata indipendentemente da quella di partenza. Se (c=0), il cambio è affine; se (c\ne0), è genuinamente proiettivo.
 
-La matrice (A) è definita a meno di un fattore scalare non nullo nella trasformazione proiettiva. Tale fattore non cambia ([A]), (H') né la mappa sulle coordinate omogenee.
+#### 9.10.2 Trasformazione proiettiva con orizzonte trasportato
 
-#### 9.10.2 Formula in coordinate: trasformazione fra carte
+Sia invece (A\in GL(V)) e sia ([A]) la trasformazione proiettiva ([v]\mapsto[Av]). Se si trasporta anche l'orizzonte, ponendo (H'=A(H)), allora ([A]) manda la carta complementare a (H) nella carta complementare a (H'). In coordinate affini adattate rispettivamente a (H) e (H'), la mappa è affine: infatti (A) manda il sottospazio (H) esattamente in (H'), quindi manda punti impropri in punti impropri.
 
-Rispetto alla decomposizione (V=H\oplus\mathbb R e\), scriviamo
+Questo è il punto da non confondere: una trasformazione proiettiva può cambiare la retta che rappresenta l'orizzonte nelle coordinate fisse, ma se l'orizzonte viene trasportato insieme alla trasformazione, la struttura affine è trasportata con esso. Il cambio di carta con orizzonte diverso sulla stessa geometria e il trasporto simultaneo di geometria e orizzonte sono operazioni differenti.
+
+#### 9.10.3 Matrice a blocchi e Jacobiano
+
+Rispetto alla decomposizione (V=\mathbb R^2\oplus\mathbb R), scriviamo
 \[
-A=\begin{pmatrix}B&b\\ c^T&d\end{pmatrix},
+A=\begin{pmatrix}B&b\\ c^T&d\end{pmatrix}.
 \]
-con (B\in M_{2}(\mathbb R)), (b,c\in\mathbb R^2), (d\in\mathbb R). Un punto della carta iniziale ha rappresentante ((x,1)), con (x\in\mathbb R^2). Dove (c^Tx+d\ne0), la carta finale associata a (H'=A(H)) dà
+Se si usano le coordinate standard (W=1) sia in partenza sia in arrivo, la formula è
 \[
-f_A(x)=\frac{Bx+b}{c^Tx+d}.
+f_A(x)=\frac{Bx+b}{c^Tx+d},\qquad c^Tx+d\ne0.
 \]
-Questa è una trasformazione proiettiva fra carte affini. Il denominatore individua il luogo che viene mandato all'orizzonte finale; la formula è definita soltanto fuori da quel luogo.
-
-Il caso (c=0) è precisamente il caso in cui (A) preserva l'orizzonte iniziale (H) (e dunque la carta affine, come insieme). La formula si riduce a
-\[
-f_A(x)=\frac{B}{d}x+\frac bd,
-\]
-una trasformazione affine, con (d\ne0) e (B\) invertibile. In questo caso il punto improprio di ogni retta è preservato, quindi è preservata la classe di parallelismo.
-
-Se (c\ne0), l'orizzonte cambia e la trasformazione è genuinamente proiettiva, non affine nella carta iniziale. In generale una famiglia di rette parallele nella prima carta viene mandata in una famiglia di rette concorrenti nel punto che è immagine del loro punto improprio rispetto alla nuova carta. Non si tratta di una perdita d'incidenza: cambia la classificazione affine delle direzioni.
-
-#### 9.10.3 Trasporto di una metrica e condizione di isometria
-
-Siano (G) e (G') le matrici simmetriche positive definite dei prodotti scalari scelti rispettivamente sui due piani vettoriali delle direzioni (H) e (H'), dopo aver fissato basi. Per una mappa (f_A), la metrica euclidea della carta iniziale si trasporta alla carta finale tramite il tensore
-\[
-g_{\mathrm{tr}}(y)
-=(D f_A^{-1}|_y)^T G\,(D f_A^{-1}|_y).
-\]
-Questa è una metrica ben definita sul dominio in cui la trasformazione è regolare. In generale dipende dal punto (y): una trasformazione proiettiva che cambia l'orizzonte non trasporta la metrica euclidea in una metrica euclidea costante.
-
-Equivalentemente, (f_A) è un'isometria fra le due metriche euclidee costanti se e solo se
-\[
-(D f_A(x))^T G' D f_A(x)=G
-\]
-per ogni (x) nel dominio. Per (c=0), (D f_A=B/d) è costante e la condizione diventa
-\[
-\left(\frac Bd\right)^T G'\left(\frac Bd\right)=G.
-\]
-Questa è la condizione esatta di compatibilità metrica nel caso affine: preservare l'orizzonte non basta; la parte lineare deve anche essere ortogonale rispetto alle metriche scelte (a meno del fattore già incorporato in (B/d)).
-
-Per (c\ne0), il Jacobiano è
+Il Jacobiano è
 \[
 D f_A(x)=
 \frac{B(c^Tx+d)-(Bx+b)c^T}{(c^Tx+d)^2}.
 \]
-La condizione isometrica deve essere verificata punto per punto. In particolare, non si può concludere che una trasformazione proiettiva che cambia orizzonte sia un'isometria euclidea solo perché conserva l'incidenza. Una trasformazione proiettiva globale del piano euclideo che sia un'isometria deve preservare la retta all'infinito; dunque, nel caso euclideo globale, deve essere affine. Questa è la distinzione strutturale fra equivalenza proiettiva ed equivalenza metrica.
+La condizione (c=0) equivale a (A) che preserva il piano (W=0) nella carta standard; in tal caso (f_A(x)=(B/d)x+b/d) è affine. Se (c\ne0), la trasformazione non preserva l'orizzonte standard e non è affine in queste coordinate.
 
-#### 9.10.4 Esempio esatto di cambio d'orizzonte
+Attenzione: se (c\ne0), la matrice (A) manda il vecchio orizzonte (W=0) in un altro piano (H'=A(H)), non nel piano (W'=0). Perciò (f_A) non è la mappa fra le carte con orizzonte trasportato (H'); è la mappa verso la carta standard (W'=1). Questa precisazione risolve l'apparente paradosso del punto improprio.
+
+#### 9.10.4 Metrica: criterio esatto
+
+Siano (G,G') le matrici positive definite delle metriche euclidee costanti sulle due carte standard. La mappa (f) è un'isometria se e solo se
+\[
+(Df(x))^T G'Df(x)=G
+\]
+per ogni (x) del dominio. Nel caso affine (f(x)=Lx+t), la condizione si riduce a
+\[
+L^TG'L=G.
+\]
+Quindi preservare l'orizzonte è necessario per una isometria euclidea globale proiettiva fra piani euclidei completi; non è sufficiente: occorre anche la compatibilità ortogonale delle metriche.
+
+Se (c\ne0), il Jacobiano dipende in generale da (x), e il pullback della metrica costante (G') è una metrica variabile:
+\[
+g_{\rm pull}(x)=(Df(x))^TG'Df(x).
+\]
+La trasformazione può essere considerata un'isometria se si trasporta questa metrica variabile, ma non per questo è un'isometria fra le due metriche euclidee costanti originarie.
+
+#### 9.10.5 Esempio esatto: cambio dell'orizzonte nella carta fissa
 
 Consideriamo
 \[
@@ -538,43 +536,42 @@ A_\lambda=
 1&0&0\\
 0&1&0\\
 \lambda&0&1
-\end{pmatrix},
-\qquad \lambda\ne0.
+\end{pmatrix},\qquad \lambda\ne0.
 \]
-Il vecchio orizzonte è (W=0); il nuovo è l'immagine del vecchio orizzonte, che in coordinate di arrivo è
-\[
-W'-\lambda X'=0.
-\]
-La trasformazione sulla carta iniziale (W=1) è
+Nelle coordinate standard (W=1), la trasformazione è
 \[
 (x,y)\longmapsto
 \left(\frac{x}{1+\lambda x},\frac{y}{1+\lambda x}\right),
 \qquad 1+\lambda x\ne0.
 \]
-La vecchia retta impropria è mandata nella nuova retta impropria. Le rette orizzontali (y=k), parallele fra loro nella carta iniziale, diventano
+L'immagine del vecchio orizzonte (W=0) è
 \[
-y'=k(1-\lambda x')
+W'-\lambda X'=0.
 \]
-nella carta finale: per valori distinti di (k), queste rette passano tutte per il punto \((1/\lambda,0)\), che è il punto affine che rappresenta il vecchio punto improprio della direzione orizzontale nella nuova carta. Quindi una classe di parallele della vecchia carta diventa una classe di rette concorrenti nella nuova carta. La trasformazione è regolare fuori da (1+\lambda x=0), ma non è un'isometria euclidea globale.
+Le rette iniziali (y=k) vengono mandate nelle rette
+\[
+y'=k(1-\lambda x').
+\]
+Per (k\) diverso, queste rette passano tutte per ((1/\lambda,0)). Questo punto appartiene a (W'-\lambda X'=0), cioè è improprio rispetto all'orizzonte trasportato (H'=A_\lambda(H)), ma è affine rispetto all'orizzonte standard (W'=0). Pertanto:
+- rispetto all'orizzonte trasportato (H'), le immagini sono parallele, come deve accadere per una trasformazione affine fra le carte adattate;
+- rispetto all'orizzonte standard (W'=0), le immagini sono concorrenti nel punto affine ((1/\lambda,0)).
 
-Questo esempio mostra in modo concreto il contenuto del Principio di Relatività dell'Orizzonte: l'incidenza proiettiva è invariata, mentre la nozione affine di direzione dipende dall'orizzonte scelto.
+L'esempio dimostra che la stessa configurazione proiettiva può avere classificazioni affini diverse a seconda dell'orizzonte scelto. Non dimostra che una trasformazione che trasporta l'orizzonte distrugga il parallelismo: quel parallelismo viene trasportato insieme all'orizzonte.
 
-#### 9.10.5 Teorema di compatibilità proiettivo-affine-metrica
+#### 9.10.6 Teorema di compatibilità proiettivo-affine-metrica
 
-**Teorema.** Sia (A\in GL(3,\mathbb R)) e sia ([A]) la trasformazione proiettiva indotta. Fissati due orizzonti (H,H') con (A(H)=H'), la mappa indotta fra i complementari:
-1. preserva sempre l'incidenza;
-2. preserva il parallelismo affine se e solo se preserva la retta all'infinito della carta considerata, ossia è affine in quelle coordinate;
-3. preserva le metriche euclidee costanti (G,G') se e solo se è affine e la sua parte lineare (L) soddisfa (L^T G'L=G).
+**Teorema.** Siano date due carte affini di un piano proiettivo reale, con orizzonti (H,H'), e una trasformazione proiettiva (T) che manda (H) in (H'). Allora:
+1. (T) preserva l'incidenza;
+2. (T), considerata fra le due strutture affini con orizzonti rispettivamente (H,H'), preserva il parallelismo;
+3. se entrambe le carte sono dotate di metriche euclidee costanti, (T) è un'isometria globale se e solo se la sua espressione affine (x\mapsto Lx+t) soddisfa (L^TG'L=G).
 
-**Dimostrazione.** Il punto 1 segue dalla definizione di trasformazione proiettiva lineare: (A) manda sottospazi vettoriali in sottospazi della stessa dimensione e preserva l'inclusione. Per il punto 2, le direzioni affini sono precisamente i punti della retta all'infinito; preservare le classi di parallele equivale a preservare tale retta. Nelle coordinate a blocchi questo equivale a (c=0), e la formula diventa affine. Per il punto 3, un'isometria euclidea globale manda rette geodetiche (rette) in rette e preserva la distanza; le trasformazioni proiettive che sono isometrie euclidee globali sono affini, e la condizione differenziale costante è esattamente (L^TG'L=G). Viceversa, una mappa affine con tale condizione lineare preserva le distanze. \(\square\)
+**Dimostrazione.** Il punto 1 segue dalla definizione di trasformazione proiettiva. Per il punto 2, le rette parallele sono quelle le cui chiusure incontrano l'orizzonte nello stesso punto; (T) manda quel punto improprio nel corrispondente punto di (H'), quindi conserva la relazione. Per il punto 3, una trasformazione affine (x\mapsto Lx+t) preserva le distanze definite da (G,G') esattamente quando (L^TG'L=G). Viceversa, una trasformazione proiettiva che sia un'isometria euclidea globale deve preservare le rette improprie, dunque è affine; la condizione matriciale è allora necessaria. \(\square\)
 
-**Nota sulle ipotesi.** Il punto 2 riguarda la preservazione della struttura affine completa, non la coincidenza accidentale di una singola coppia di rette parallele. Il punto 3 riguarda un'isometria globale fra intere carte euclidee, non una possibile isometria locale su un dominio proprio con metriche non costanti.
+#### 9.10.7 Stati epistemici
 
-#### 9.10.6 Stati epistemici e conseguenza per GPOC
-
-- **PROVED (standard):** una matrice invertibile induce una trasformazione proiettiva che preserva l'incidenza.
-- **PROVED (standard):** la trasformazione fra carte è (f_A(x)=(Bx+b)/(c^Tx+d)).
-- **PROVED (standard):** preservazione dell'orizzonte equivale a trasformazione affine; la preservazione metrica richiede inoltre (L^TG'L=G).
-- **PROVED (esempio esatto):** la matrice (A_\lambda) cambia l'orizzonte e trasforma la classe (y=k) in una famiglia concorrente nella nuova carta.
-- **SINTESI:** la separazione esplicita dei tre livelli — proiettivo, affine, metrico — come criterio operativo della GPOC.
-- **OPEN:** classificare le orbite delle metriche (G) sotto il gruppo delle trasformazioni proiettive ammissibili, includendo eventuali strutture sferiche e orientate compatibili.
+- **PROVED (standard):** il cambio di carta con orizzonti distinti è in generale frazionario-lineare.
+- **PROVED (standard):** una proiettività che trasporta anche l'orizzonte è affine fra le carte adattate e conserva il parallelismo.
+- **PROVED (standard):** la conservazione delle metriche euclidee costanti richiede (L^TG'L=G).
+- **PROVED (esempio esatto):** la matrice (A_\lambda) mostra come una famiglia parallela rispetto all'orizzonte trasportato possa apparire concorrente rispetto a un diverso orizzonte fisso.
+- **SINTESI:** separazione operativa fra trasformazione proiettiva, struttura affine e struttura metrica nella GPOC.
+- **OPEN:** classificare le metriche e le strutture orientate compatibili sotto cambi di orizzonte e sotto gruppi proiettivi specifici.
